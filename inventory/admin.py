@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Equipment
+from .models import Equipment, EquipmentType
 
 # Register your models here.
 class EquipmentAdmin(admin.ModelAdmin):
@@ -30,4 +30,22 @@ class EquipmentAdmin(admin.ModelAdmin):
         "inventory_number"
     )
     
+class EquipmentTypeAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "name",
+        "description",
+        "created_at"
+    )
+    
+    search_fields = (
+        "name",
+        "description"
+    )
+    
+    ordering = (
+        "name",
+    )
+    
 admin.site.register(Equipment, EquipmentAdmin)
+admin.site.register(EquipmentType, EquipmentTypeAdmin)
